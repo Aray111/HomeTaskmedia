@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ұлттық тағамдар</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+
+
+    <div class="theme-circle" id="themeCircle"></div>
+    <div class="ripple-circle" id="rippleCircle"></div>
+
+    <div id="overlay"></div>
+
+
+    <nav class="mobile-panel" id="mobilePanel">
+        <a href="#">Басты бет</a>
+        <a href="#about">Біз туралы</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#menu">Тағамдар</a>
+        <a href="#contact">Байланыс</a>
+    </nav>
+
+
+    <header class="navbar fade">
+        <div class="container nav-content">
+            <div class="logo">QazaqFood</div>
+
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+
+            <div class="burger" id="burgerBtn">
+                <span></span><span></span><span></span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#">Басты бет</a>
+                <a href="#about">Біз туралы</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#menu">Тағамдар</a>
+                <a href="#contact">Байланыс</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <section class="hero fade">
+        <div class="hero-left">
+            <h1>Ұлттық қазақ тағамдары</h1>
+            <p>Қазақ халқының дәстүрлі, дәмді және қонақжайлы ұлттық асханасымен танысыңыз.</p>
+            <a href="#menu" class="btn">Тағамдарды қарау</a>
+        </div>
+
+        <div class="hero-right fade-up">
+            <img src="img/menu.jpg" alt="Kazakh food" />
+        </div>
+
+        <div class="slider-bullets">
+            <span class="bullet active"></span>
+            <span class="bullet"></span>
+            <span class="bullet"></span>
+        </div>
+    </section>
+
+    <section id="about" class="about fade">
+        <div class="container">
+            <h2 class="section-title">Біз туралы</h2>
+            <p class="about-text">
+                Қазақ халқының асханасы — ғасырлар бойы қалыптасқан дәстүрдің, қонақжайлылықтың және табиғи өнімдердің үйлесімі. Біздің мақсатымыз – ұлттық тағамдарды жаңа заман талабына сай форматта көрсету.
+            </p>
+        </div>
+    </section>
+
+
+    <section id="gallery" class="gallery fade-up">
+        <h2 class="section-title">Галерея</h2>
+
+        <div class="gallery-grid">
+            <img src="./img/baurt.jpg" class="gal-img" />
+            <img src="./img/caption.jpg" class="gal-img" />
+            <img src="./img/authentic-kazakh-dishes.jpg" class="gal-img" />
+            <img src="./img/2126aa1ddf141959b4953f7697da4146.jpeg" class="gal-img" />
+        </div>
+    </section>
+
+    <section id="menu" class="menu fade">
+        <h2 class="section-title">Танымал ұлттық тағамдар</h2>
+
+        <div class="cards">
+            <div class="card fade-up">
+                <img src="img/kazy.jpeg" />
+                <h3>Бешбармақ</h3>
+                <p>Ет пен қол кеспе қосылған ұлттық тағам.</p>
+            </div>
+
+            <div class="card fade-up">
+                <img src="img/beshpeg.jpeg" />
+                <h3>Қазы</h3>
+                <p>Қымыздық еттен жасалатын сыйлы ас.</p>
+            </div>
+
+            <div class="card fade-up">
+                <img src="img/baypg.jpg" />
+                <h3>Баурсақ</h3>
+                <p>Қазақ дастарқанындағы тәтті жұмсақ нан.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="contact" class="contact fade">
+        <h2 class="section-title">Байланыс</h2>
+
+        <div class="contact-box">
+            <p>Сұрақтар бойынша:</p>
+            <p><strong>+7 700 000 00 00</strong></p>
+            <p>info@qazaqfood.kz</p>
+        </div>
+    </section>
+
+    <footer class="footer fade-up">
+        <p>© 2025 QazaqFood. Барлық құқықтар қорғалған.</p>
+    </footer>
+
+
+    <script>
+        const burgerBtn = document.getElementById("burgerBtn");
+        const mobilePanel = document.getElementById("mobilePanel");
+        const overlay = document.getElementById("overlay");
+
+        burgerBtn.addEventListener("click", () => {
+            burgerBtn.classList.toggle("active");
+            mobilePanel.classList.toggle("open");
+            overlay.classList.toggle("show");
+        });
+
+        overlay.addEventListener("click", () => {
+            burgerBtn.classList.remove("active");
+            mobilePanel.classList.remove("open");
+            overlay.classList.remove("show");
+        });
+
+
+        let startX = 0;
+        mobilePanel.addEventListener("touchstart", e => startX = e.touches[0].clientX);
+        mobilePanel.addEventListener("touchmove", e => {
+            if (e.touches[0].clientX - startX > 60) {
+                burgerBtn.classList.remove("active");
+                mobilePanel.classList.remove("open");
+                overlay.classList.remove("show");
+            }
+        });
+
+
+        const themeToggle = document.getElementById('themeToggle');
+        const themeCircle = document.getElementById('themeCircle');
+        const rippleCircle = document.getElementById('rippleCircle');
+
+        themeToggle.addEventListener('click', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+
+            rippleCircle.style.left = `${x}px`;
+            rippleCircle.style.top = `${y}px`;
+            rippleCircle.classList.add("wave");
+
+            themeCircle.style.left = `${x}px`;
+            themeCircle.style.top = `${y}px`;
+            themeCircle.classList.add("expand");
+
+            setTimeout(() => {
+                document.body.classList.toggle("dark");
+                themeToggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+            }, 300);
+
+            setTimeout(() => {
+                rippleCircle.classList.remove("wave");
+                themeCircle.classList.remove("expand");
+            }, 700);
+        });
+
+        function setActiveLink() {
+            const links = document.querySelectorAll(".nav-menu a, .mobile-panel a");
+            const hash = window.location.hash || "#";
+
+            links.forEach(link => {
+                link.classList.remove("active");
+
+
+                if (link.getAttribute("href") === hash) {
+                    link.classList.add("active");
+                }
+
+
+                if (hash === "#" && link.getAttribute("href") === "#") {
+                    link.classList.add("active");
+                }
+            });
+        }
+
+        setActiveLink();
+
+
+        document.querySelectorAll(".nav-menu a, .mobile-panel a").forEach(link => {
+            link.addEventListener("click", () => {
+                setActiveLink();
+            });
+        });
+    </script>
+
+</body>
+
+</html>
